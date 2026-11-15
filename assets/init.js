@@ -33,6 +33,19 @@ function readOpts(el, prefix) {
 }
 
 function boot() {
+  {
+    const hideEls = [...document.querySelectorAll('[data-hide-scroll]')].map((el) => el.closest('.wf-headbar') || el);
+    if (hideEls.length) {
+      let lastY = window.scrollY;
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        const dy = y - lastY;
+        lastY = y;
+        if (Math.abs(dy) < 4) return;
+        hideEls.forEach((el) => el.classList.toggle('wf-nav-hidden', dy > 0 && y > 80));
+      }, { passive: true });
+    }
+  }
   model('.fx-model');
   document.querySelectorAll('[data-fx~="tilt"]').forEach((el) => {
     const targets = el.querySelectorAll('.wf-card, .wf-main__slot');
